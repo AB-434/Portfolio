@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arnaw Baitha - Software Developer & Competitive Programmer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            padding: 1rem 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #f0f8ff;
+            font-weight: 300;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            opacity: 0.9;
+        }
+
+        .section {
+            background: white;
+            margin: 2rem 0;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .education-item, .project-item {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border-left: 4px solid #667eea;
+            background: #f8f9ff;
+            border-radius: 0 10px 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .education-item:hover, .project-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .education-item h3, .project-item h3 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-item .details {
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-item .duration {
+            color: #888;
+            font-style: italic;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: #f8f9ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-top: 4px solid #667eea;
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.1);
+        }
+
+        .project-tech {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            margin-bottom: 1rem;
+        }
+
+        .project-description ul {
+            margin-left: 1rem;
+        }
+
+        .project-description li {
+            margin-bottom: 0.5rem;
+        }
+
+        .project-links {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .achievement-item {
+            background: #f8f9ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .achievement-item h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .achievement-item p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .social-links {
+                flex-wrap: wrap;
+            }
+            
+            .project-links {
+                justify-content: center;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scroll-animation {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-animation.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .duration {
+            color: #888;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <img src="Arnaw.jpg" alt="Arnaw Baitha" class="profile-img">
+            <h1>Arnaw Baitha</h1>
+            <div class="subtitle">Software Developer & Competitive Programmer</div>
+            <p>Computer Science Engineering Student at Parul Institute of Technology</p>
+            
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/arnaw-baitha-030388244" target="_blank" class="social-link" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/AB-434" target="_blank" class="social-link" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://leetcode.com/u/Arnaw/" target="_blank" class="social-link" title="LeetCode">
+                    <i class="fas fa-code"></i>
+                </a>
+                <a href="https://www.geeksforgeeks.org/user/arnawb4cf5/?_gl=1*9xe4mb*_up*MQ..&gclid=Cj0KCQjwusunBhCYARIsAFBsUP9HQDUdf1q-Ze11qnwPwSWCDg3jD8J2v4yHcyujJa25bgMfMw2WdLoaAifYEALw_wcB" target="_blank" class="social-link" title="GeeksforGeeks">
+                    <i class="fas fa-laptop-code"></i>
+                </a>
+                <a href="https://www.codechef.com/users/arnaw34" target="_blank" class="social-link" title="CodeChef">
+                    <i class="fas fa-utensils"></i>
+                </a>
+                <a href="https://codeforces.com/profile/arnaw34" target="_blank" class="social-link" title="Codeforces">
+                    <i class="fas fa-trophy"></i>
+                </a>
+            </div>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+91 7001008265</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>arnawbaitha@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section id="education" class="section scroll-animation">
+            <h2>Education</h2>
+            <div class="education-item">
+                <h3>Parul Institute Of Technology</h3>
+                <div class="details">Bachelor of Technology in Computer Science</div>
+                <div class="details">CGPA: 8.56</div>
+                <div class="duration">2022 - 2026</div>
+            </div>
+            <div class="education-item">
+                <h3>Don Bosco School, Siliguri</h3>
+                <div class="details">12th (ISC)</div>
+                <div class="details">Percentage: 91.5%</div>
+                <div class="duration">2020 - 2022</div>
+            </div>
+            <div class="education-item">
+                <h3>St. Joseph's School, via Singtam, East Sikkim</h3>
+                <div class="details">10th (ICSE)</div>
+                <div class="details">Percentage: 90.6%</div>
+                <div class="duration">2018 - 2020</div>
+            </div>
+        </section>
+
+        <section id="skills" class="section scroll-animation">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">C Programming</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Web Development</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">Express.js</span>
+                        <span class="skill-tag">Node.js</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Databases</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">MySQL</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Libraries & Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">Pandas</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">Postman</span>
+                        <span class="skill-tag">Maven</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Coursework</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Data Structures</span>
+                        <span class="skill-tag">Algorithms</span>
+                        <span class="skill-tag">DBMS</span>
+                        <span class="skill-tag">Operating Systems</span>
+                        <span class="skill-tag">OOPS</span>
+                        <span class="skill-tag">System Design</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section scroll-animation">
+            <h2>Projects</h2>
+            
+            <div class="project-item">
+                <h3>Serve Smart - Hostel Mess Management System</h3>
+                <div class="project-tech">Technologies: Java, Spring Boot, MySQL</div>
+                <div class="duration">Jan 2025 - Apr 2025</div>
+                <div class="project-description">
+                    <ul>
+                        <li>Reduced food wastage by 30% by enabling students to log meal preferences in advance through RESTful APIs</li>
+                        <li>Collected feedback from students, with over 90% expressing interest in adopting the system</li>
+                        <li>Improved check-in speed by more than 80% by integrating a QR-based meal verification system</li>
+                        <li>Prevented 100% unauthorized mess access by validating entries through system-generated QR codes</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/AB-434/ServeSmart" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h3>To Do List - Task Tracking Web App</h3>
+                <div class="project-tech">Technologies: Java, Spring Boot, MySQL, HTML, CSS, JavaScript</div>
+                <div class="duration">Oct 2024 - Apr 2025</div>
+                <div class="project-description">
+                    <ul>
+                        <li>Developed RESTful APIs supporting CRUD operations, improving task tracking productivity by over 40%</li>
+                        <li>Implemented Trie-based autocomplete, reducing task description input time by around 25%</li>
+                        <li>Improved suggestion accuracy by over 90%</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/AB-434/To_Do_List" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h3>CryptoChronicle - Classical Cipher App</h3>
+                <div class="project-tech">Technologies: Java, Spring Boot, REST API, ReactJS, Tailwind CSS</div>
+                <div class="duration">May 2024 - July 2025</div>
+                <div class="project-description">
+                    <ul>
+                        <li>Developed a full-stack web application featuring 10+ historical ciphers</li>
+                        <li>Improved learning efficiency for cryptography by over 70% in student testing sessions</li>
+                        <li>Designed RESTful APIs with robust backend validation, reducing runtime and input errors by 90%</li>
+                        <li>Ensured strict key validation logic improving reliability by 85%</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/AB-434/CryptoChronicle" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h3>Quiz Application - Interactive Learning Platform</h3>
+                <div class="project-tech">Technologies: Java, Spring Boot, MySQL</div>
+                <div class="duration">Oct 2024 - Apr 2025</div>
+                <div class="project-description">
+                    <ul>
+                        <li>Enabled randomized question generation via backend APIs</li>
+                        <li>Improved quiz variety by 100% on each attempt</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/AB-434/Quiz-Application" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h3>Sudoku Solver</h3>
+                <div class="project-tech">Technologies: JavaScript, HTML, CSS</div>
+                <div class="project-description">
+                    <ul>
+                        <li>Interactive Sudoku puzzle solver with backtracking algorithm</li>
+                        <li>Visual step-by-step solution process</li>
+                        <li>Multiple difficulty levels and puzzle generation</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/AB-434/Sudoku-Solver" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://sudoku.bytexl.live/" target="_blank" class="btn btn-success">
+                        <i class="fas fa-play"></i> Live Demo
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h3>Expense Tracker</h3>
+                <div class="project-tech">Technologies: Spring Boot, MySQL</div>
+                <div class="project-description">
+                    <ul>
+                        <li>Personal finance management application</li>
+                        <li>Track income and expenses with categorization</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/AB-434/Expense_Tracker" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h3>URL Shortener</h3>
+                <div class="project-tech">Technologies: Node.js, Express.js, MongoDB</div>
+                <div class="project-description">
+                    <ul>
+                        <li>Full-stack URL shortening service</li>
+                        <li>Custom short URL generation and analytics</li>
+                        <li>Click tracking and user dashboard</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/AB-434/URL-Shortener" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h3>2048 Game</h3>
+                <div class="project-tech">Technologies: JavaScript, HTML, CSS</div>
+                <div class="project-description">
+                    <ul>
+                        <li>Classic 2048 puzzle game implementation</li>
+                        <li>Smooth animations and responsive design</li>
+                        <li>Score tracking and game state management</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/AB-434/2048" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://2048-arnaw.bytexl.live/" target="_blank" class="btn btn-success">
+                        <i class="fas fa-play"></i> Live Demo
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="achievements" class="section scroll-animation">
+            <h2>Achievements & Certificates</h2>
+            <div class="achievements-grid">
+                <div class="achievement-item">
+                    <h4>GATE CS 2025 Qualified</h4>
+                    <p>All India Rank: 12,156 in Graduate Aptitude Test in Engineering for Computer Science</p>
+                </div>
+                <div class="achievement-item">
+                    <h4>LeetCode Knight Badge</h4>
+                    <p>Max Rating: 1920+, Ranking among the Top 5% globally. Secured Global Rank 268 in Weekly Contest 464</p>
+                </div>
+                <div class="achievement-item">
+                    <h4>3 Star Coder on CodeChef</h4>
+                    <p>Achieved 3-star rating on CodeChef competitive programming platform</p>
+                </div>
+                <div class="achievement-item">
+                    <h4>Problem Solving Excellence</h4>
+                    <p>Solved 1000+ problems across platforms: 850+ on LeetCode, 140+ on GeeksforGeeks, 50+ on Codeforces</p>
+                </div>
+                <div class="achievement-item">
+                    <h4>CDC Fun Fest 2022 Winner</h4>
+                    <p>Top 350 Rank in Writing Skills at State-Level Competition organized by Career Development Cell, Parul University</p>
+                </div>
+                <div class="achievement-item">
+                    <h4>Postman API Fundamentals</h4>
+                    <p>Certified as Postman Student Expert, demonstrating proficiency in API testing and development</p>
+                </div>
+                <div class="achievement-item">
+                    <h4>Spring Boot Certification</h4>
+                    <p>Certified in Java Spring Framework 6 with Spring Boot 3 from Udemy, showcasing backend development skills</p>
+                </div>
+                <div class="achievement-item">
+                    <h4>DSA Certification</h4>
+                    <p>Certified in Data Structures and Algorithms from PW Skills, demonstrating strong algorithmic problem-solving abilities</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Arnaw Baitha. All rights reserved.</p>
+            <p>Built with passion for coding and problem-solving</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animation').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add active nav link highlighting
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section[id]');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</footer>
+</body>
+</html>
