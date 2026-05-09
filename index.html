@@ -6,6 +6,36 @@
     <title>Arnaw Baitha - Software Developer & Competitive Programmer</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
+        :root {
+            --bg-main: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --bg-section: #ffffff;
+            --bg-card: #f8f9ff;
+            --text-primary: #333333;
+            --text-secondary: #555555;
+            --text-muted: #888888;
+            --accent: #667eea;
+            --nav-bg: rgba(255, 255, 255, 0.1);
+            --border-color: rgba(255, 255, 255, 0.2);
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-strong: rgba(0, 0, 0, 0.3);
+            --hero-text: white;
+        }
+
+        body.dark-mode {
+            --bg-main: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            --bg-section: #1e1e1e;
+            --bg-card: #2a2a2a;
+            --text-primary: #e0e0e0;
+            --text-secondary: #cccccc;
+            --text-muted: #aaaaaa;
+            --accent: #8e9eef;
+            --nav-bg: rgba(0, 0, 0, 0.4);
+            --border-color: rgba(255, 255, 255, 0.05);
+            --shadow-light: rgba(0, 0, 0, 0.4);
+            --shadow-strong: rgba(0, 0, 0, 0.6);
+            --hero-text: #f0f0f0;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -15,9 +45,10 @@
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text-primary);
+            background: var(--bg-main);
             min-height: 100vh;
+            transition: background 0.3s ease, color 0.3s ease;
         }
 
         .container {
@@ -27,16 +58,20 @@
         }
 
         header {
-            background: rgba(255, 255, 255, 0.1);
+            background: var(--nav-bg);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
             z-index: 1000;
         }
 
+        /* --- UPDATED NAV BAR STYLES START --- */
         nav {
-            padding: 1rem 0;
+            padding: 1.5rem 0; /* Increased from 1rem */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         nav ul {
@@ -44,19 +79,44 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 2rem;
+            gap: 2.5rem; /* Increased from 2rem */
+            flex-grow: 1;
         }
 
         nav a {
             color: white;
             text-decoration: none;
             font-weight: 500;
+            font-size: 1.1rem; /* Slightly larger text */
             transition: all 0.3s ease;
-            padding: 0.5rem 1rem;
-            border-radius: 25px;
+            padding: 0.8rem 1.5rem; /* Increased padding for better click area */
+            border-radius: 30px; /* Slightly softer corners to match larger padding */
+        }
+        /* --- UPDATED NAV BAR STYLES END --- */
+
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
         }
 
-        nav a:hover {
+        #theme-toggle {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            border-radius: 50%;
+            width: 45px; /* Scaled up slightly to match the new nav scale */
+            height: 45px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+            font-size: 1.2rem;
+        }
+
+        #theme-toggle:hover {
             background: rgba(255, 255, 255, 0.2);
             transform: translateY(-2px);
         }
@@ -64,7 +124,7 @@
         .hero {
             padding: 4rem 0;
             text-align: center;
-            color: white;
+            color: var(--hero-text);
         }
 
         .profile-img {
@@ -73,7 +133,7 @@
             border-radius: 50%;
             object-fit: cover;
             border: 5px solid white;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 30px var(--shadow-strong);
             margin-bottom: 2rem;
             transition: transform 0.3s ease;
         }
@@ -85,7 +145,7 @@
         .hero h1 {
             font-size: 3rem;
             margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            text-shadow: 2px 2px 4px var(--shadow-strong);
         }
 
         .hero .subtitle {
@@ -126,7 +186,11 @@
         .social-link:hover {
             background: rgba(255, 255, 255, 0.3);
             transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 5px 15px var(--shadow-strong);
+        }
+
+        .resume-download {
+            margin-bottom: 2rem;
         }
 
         .contact-info {
@@ -141,17 +205,17 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            color: white;
+            color: var(--hero-text);
             opacity: 0.9;
         }
 
         .section {
-            background: white;
+            background: var(--bg-section);
             margin: 2rem 0;
             padding: 3rem 2rem;
             border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            transition: transform 0.3s ease, background 0.3s ease;
         }
 
         .section:hover {
@@ -159,7 +223,7 @@
         }
 
         .section h2 {
-            color: #667eea;
+            color: var(--accent);
             font-size: 2.5rem;
             margin-bottom: 2rem;
             text-align: center;
@@ -178,35 +242,39 @@
             border-radius: 2px;
         }
 
+        .education-item, .project-item, .achievement-item, .skill-category {
+            background: var(--bg-card);
+            transition: all 0.3s ease;
+        }
+
         .education-item, .project-item {
             margin-bottom: 2rem;
             padding: 1.5rem;
-            border-left: 4px solid #667eea;
-            background: #f8f9ff;
+            border-left: 4px solid var(--accent);
             border-radius: 0 10px 10px 0;
-            transition: all 0.3s ease;
         }
 
         .education-item:hover, .project-item:hover {
             transform: translateX(10px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 5px 15px var(--shadow-light);
         }
 
         .education-item h3, .project-item h3 {
-            color: #667eea;
+            color: var(--accent);
             font-size: 1.3rem;
             margin-bottom: 0.5rem;
         }
 
-        .education-item .details {
+        .education-item .details, .project-description {
             font-weight: 500;
-            color: #555;
+            color: var(--text-secondary);
             margin-bottom: 0.5rem;
         }
 
-        .education-item .duration {
-            color: #888;
+        .duration {
+            color: var(--text-muted);
             font-style: italic;
+            font-size: 0.9rem;
         }
 
         .skills-grid {
@@ -216,14 +284,13 @@
         }
 
         .skill-category {
-            background: #f8f9ff;
             padding: 1.5rem;
             border-radius: 10px;
-            border-top: 4px solid #667eea;
+            border-top: 4px solid var(--accent);
         }
 
         .skill-category h3 {
-            color: #667eea;
+            color: var(--accent);
             margin-bottom: 1rem;
             font-size: 1.2rem;
         }
@@ -248,17 +315,13 @@
         }
 
         .project-tech {
-            color: #667eea;
+            color: var(--accent);
             font-weight: 500;
             margin-bottom: 1rem;
         }
 
-        .project-description {
-            margin-bottom: 1rem;
-        }
-
         .project-description ul {
-            margin-left: 1rem;
+            margin-left: 1.5rem;
         }
 
         .project-description li {
@@ -273,7 +336,7 @@
         }
 
         .btn {
-            padding: 0.5rem 1rem;
+            padding: 0.6rem 1.5rem;
             border-radius: 25px;
             text-decoration: none;
             font-weight: 500;
@@ -282,6 +345,7 @@
             align-items: center;
             gap: 0.5rem;
             font-size: 0.9rem;
+            cursor: pointer;
         }
 
         .btn-primary {
@@ -289,11 +353,17 @@
             color: white;
             border: none;
         }
-
-        .btn-secondary {
-            background: transparent;
-            color: #667eea;
-            border: 2px solid #667eea;
+        
+        .btn-light {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-light:hover {
+            background: white;
+            color: #764ba2;
         }
 
         .btn-success {
@@ -304,7 +374,7 @@
 
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 5px 15px var(--shadow-strong);
         }
 
         .achievements-grid {
@@ -314,20 +384,18 @@
         }
 
         .achievement-item {
-            background: #f8f9ff;
             padding: 1.5rem;
             border-radius: 10px;
-            border-left: 4px solid #667eea;
-            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent);
         }
 
         .achievement-item:hover {
             transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 5px 15px var(--shadow-light);
         }
 
         .achievement-item h4 {
-            color: #667eea;
+            color: var(--accent);
             margin-bottom: 0.5rem;
             font-size: 1.1rem;
         }
@@ -335,15 +403,17 @@
         .achievement-item p {
             font-size: 0.95rem;
             line-height: 1.5;
+            color: var(--text-secondary);
         }
 
         footer {
-            background: rgba(255, 255, 255, 0.1);
+            background: var(--nav-bg);
             backdrop-filter: blur(10px);
             color: white;
             text-align: center;
             padding: 2rem 0;
             margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
         }
 
         @media (max-width: 768px) {
@@ -353,6 +423,24 @@
 
             .hero .subtitle {
                 font-size: 1.2rem;
+            }
+            
+            nav {
+                flex-direction: column;
+                gap: 1.5rem; /* Adjusted for mobile spacing */
+                padding: 1.5rem 0; 
+            }
+
+            nav ul {
+                gap: 1rem; /* Kept tighter on mobile so it fits */
+            }
+            
+            nav a {
+                padding: 0.6rem 1.2rem; /* Scaled down padding slightly for mobile */
+            }
+
+            #theme-toggle {
+                margin: 0;
             }
             
             .contact-info {
@@ -383,12 +471,6 @@
             opacity: 1;
             transform: translateY(0);
         }
-
-        .duration {
-            color: #888;
-            font-size: 0.9rem;
-            font-style: italic;
-        }
     </style>
 </head>
 <body>
@@ -396,20 +478,24 @@
         <nav class="container">
             <ul>
                 <li><a href="#home">Home</a></li>
+                <li><a href="#experience">Experience</a></li>
                 <li><a href="#education">Education</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#achievements">Achievements</a></li>
             </ul>
+            <button id="theme-toggle" title="Toggle Dark/Light Mode">
+                <i class="fas fa-moon"></i>
+            </button>
         </nav>
     </header>
 
     <section id="home" class="hero">
         <div class="container">
-            <img src="Arnaw.jpg" alt="Arnaw Baitha" class="profile-img">
+            <img src="Arnaw.jpg" alt="Arnaw Baitha" class="profile-img" onerror="this.src='https://via.placeholder.com/200'">
             <h1>Arnaw Baitha</h1>
             <div class="subtitle">Software Developer & Competitive Programmer</div>
-            <p>Computer Science Engineering Student at Parul Institute of Technology</p>
+            <p>SDE I @HashedIn by Deloitte</p>
             
             <div class="social-links">
                 <a href="https://www.linkedin.com/in/arnaw-baitha-030388244" target="_blank" class="social-link" title="LinkedIn">
@@ -421,7 +507,7 @@
                 <a href="https://leetcode.com/u/Arnaw/" target="_blank" class="social-link" title="LeetCode">
                     <i class="fas fa-code"></i>
                 </a>
-                <a href="https://www.geeksforgeeks.org/user/arnawb4cf5/?_gl=1*9xe4mb*_up*MQ..&gclid=Cj0KCQjwusunBhCYARIsAFBsUP9HQDUdf1q-Ze11qnwPwSWCDg3jD8J2v4yHcyujJa25bgMfMw2WdLoaAifYEALw_wcB" target="_blank" class="social-link" title="GeeksforGeeks">
+                <a href="https://www.geeksforgeeks.org/user/arnawb4cf5/" target="_blank" class="social-link" title="GeeksforGeeks">
                     <i class="fas fa-laptop-code"></i>
                 </a>
                 <a href="https://www.codechef.com/users/arnaw34" target="_blank" class="social-link" title="CodeChef">
@@ -429,6 +515,12 @@
                 </a>
                 <a href="https://codeforces.com/profile/arnaw34" target="_blank" class="social-link" title="Codeforces">
                     <i class="fas fa-trophy"></i>
+                </a>
+            </div>
+
+            <div class="resume-download">
+                <a href="resume.pdf" download class="btn btn-light">
+                    <i class="fas fa-file-download"></i> Download Resume
                 </a>
             </div>
 
@@ -446,6 +538,36 @@
     </section>
 
     <main class="container">
+        
+        <section id="experience" class="section scroll-animation">
+            <h2>Experience</h2>
+            <div class="education-item">
+                <h3>HashedIn by Deloitte</h3>
+                <div class="details">Software Development Engineer I</div>
+                <div class="project-tech">Python, Generative AI, Documentation</div>
+                <div class="duration">Apr 2026 - Present | Bengaluru, India</div>
+                <div class="project-description">
+                    <ul>
+                        <li>Working on Python and Generative AI solutions, contributing to automation workflows and improving engineering productivity across projects.</li>
+                        <li>Working on technical documentation and workflow guides, streamlining project understanding and reducing onboarding efforts by 30%.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="education-item">
+                <h3>HashedIn by Deloitte</h3>
+                <div class="details">Software Development Engineer Intern</div>
+                <div class="project-tech">Python, Generative AI, Java, Spring Boot, Angular, .NET</div>
+                <div class="duration">Jan 2026 - Apr 2026 | Bengaluru, India</div>
+                <div class="project-description">
+                    <ul>
+                        <li>Worked on Marketplace Compliance and Appeal Agents using LangGraph, implementing workflow orchestration and <strong>CLIP for image checking</strong> to automate compliance validation and appeal handling by 40%.</li>
+                        <li>Built frontend and backend features for the HouseMate platform using Angular and Spring Boot, building 10+ responsive modules and RESTful APIs.</li>
+                        <li>Contributed to a Sports Booking Platform using .NET, implementing booking and scheduling functionalities that improved slot management efficiency by 35%.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
         <section id="education" class="section scroll-animation">
             <h2>Education</h2>
             <div class="education-item">
@@ -478,17 +600,31 @@
                         <span class="skill-tag">Python</span>
                         <span class="skill-tag">JavaScript</span>
                         <span class="skill-tag">C Programming</span>
+                        <span class="skill-tag">C#</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Generative AI</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Agentic AI</span>
+                        <span class="skill-tag">RAG</span>
+                        <span class="skill-tag">LangChain</span>
+                        <span class="skill-tag">LangGraph</span>
+                        <span class="skill-tag">MCP Servers</span>
+                        <span class="skill-tag">Prompt Engineering</span>
                     </div>
                 </div>
                 <div class="skill-category">
                     <h3>Web Development</h3>
                     <div class="skill-tags">
-                        <span class="skill-tag">HTML</span>
-                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">HTML & CSS</span>
                         <span class="skill-tag">Tailwind CSS</span>
                         <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">FastAPI</span>
+                        <span class="skill-tag">.NET</span>
                         <span class="skill-tag">Express.js</span>
                         <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">ReactJS</span>
                     </div>
                 </div>
                 <div class="skill-category">
@@ -496,17 +632,19 @@
                     <div class="skill-tags">
                         <span class="skill-tag">MongoDB</span>
                         <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">PostgreSQL</span>
                     </div>
                 </div>
                 <div class="skill-category">
                     <h3>Libraries & Tools</h3>
                     <div class="skill-tags">
-                        <span class="skill-tag">NumPy</span>
-                        <span class="skill-tag">Pandas</span>
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">Git & GitHub</span>
                         <span class="skill-tag">Postman</span>
                         <span class="skill-tag">Maven</span>
+                        <span class="skill-tag">Jira</span>
+                        <span class="skill-tag">Langfuse</span>
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">Pandas</span>
                     </div>
                 </div>
                 <div class="skill-category">
@@ -529,12 +667,12 @@
             <div class="project-item">
                 <h3>Serve Smart - Hostel Mess Management System</h3>
                 <div class="project-tech">Technologies: Java, Spring Boot, MySQL</div>
-                <div class="duration">Jan 2025 - Apr 2025</div>
+                <div class="duration">Oct 2024 - Apr 2025</div>
                 <div class="project-description">
                     <ul>
                         <li>Reduced food wastage by 30% by enabling students to log meal preferences in advance through RESTful APIs</li>
                         <li>Collected feedback from students, with over 90% expressing interest in adopting the system</li>
-                        <li>Improved check-in speed by more than 80% by integrating a QR-based meal verification system</li>
+                        <li>Accelerated check-in speed by more than 80% by integrating an automated QR-based meal verification system</li>
                         <li>Prevented 100% unauthorized mess access by validating entries through system-generated QR codes</li>
                     </ul>
                 </div>
@@ -546,13 +684,30 @@
             </div>
 
             <div class="project-item">
+                <h3>Forenzy User Portal</h3>
+                <div class="project-tech">Technologies: JavaScript, Express.js, Node.js, React.js, MySQL</div>
+                <div class="duration">Jul 2025 - Dec 2025</div>
+                <div class="project-description">
+                    <ul>
+                        <li>Engineered scalable portal features including authentication, RBAC and analytics dashboards in close collaboration with Forenzy Networks.</li>
+                        <li>Optimized data handling and reduced response time by 25%.</li>
+                    </ul>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/AB-434/Forenzy-User-Portal" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-item">
                 <h3>To Do List - Task Tracking Web App</h3>
                 <div class="project-tech">Technologies: Java, Spring Boot, MySQL, HTML, CSS, JavaScript</div>
                 <div class="duration">Oct 2024 - Apr 2025</div>
                 <div class="project-description">
                     <ul>
-                        <li>Developed RESTful APIs supporting CRUD operations, improving task tracking productivity by over 40%</li>
-                        <li>Implemented Trie-based autocomplete, reducing task description input time by around 25%</li>
+                        <li>Implemented RESTful APIs supporting CRUD operations, improving task tracking productivity by over 40%</li>
+                        <li>Integrated Trie-based autocomplete, reducing task description input time by around 25%</li>
                         <li>Improved suggestion accuracy by over 90%</li>
                     </ul>
                 </div>
@@ -670,7 +825,6 @@
                         <i class="fas fa-play"></i> Live Demo
                     </a>
                 </div>
-
             </div>
         </section>
 
@@ -682,16 +836,28 @@
                     <p>All India Rank: 12,156 in Graduate Aptitude Test in Engineering for Computer Science</p>
                 </div>
                 <div class="achievement-item">
-                    <h4>LeetCode Knight Badge</h4>
-                    <p>Max Rating: 1920+, Ranking among the Top 5% globally. Secured Global Rank 268 in Weekly Contest 464</p>
+                    <h4>LeetCode Guardian Badge</h4>
+                    <p>Peak Rating: 2149, Ranking among the Top 1% globally. Secured Global Rank 268 in Weekly Contest 464</p>
+                </div>
+                <div class="achievement-item">
+                    <h4>Codeforces Pupil</h4>
+                    <p>Secured the Pupil Rating on Codeforces with a max rating of 1320</p>
                 </div>
                 <div class="achievement-item">
                     <h4>3 Star Coder on CodeChef</h4>
-                    <p>Achieved 3-star rating on CodeChef competitive programming platform</p>
+                    <p>Achieved 3-star rating on CodeChef with a best rating of 1642</p>
                 </div>
                 <div class="achievement-item">
                     <h4>Problem Solving Excellence</h4>
-                    <p>Solved 1000+ problems across platforms: 850+ on LeetCode, 140+ on GeeksforGeeks, 50+ on Codeforces</p>
+                    <p>Solved 1500+ problems across coding platforms and participated in 80+ competitive programming contests</p>
+                </div>
+                <div class="achievement-item">
+                    <h4>Hackathon Excellence</h4>
+                    <p>Achieved Top 5% Rankings in AI-ML Hackathon 2024 and TechSpark Hackathon 2025</p>
+                </div>
+                <div class="achievement-item">
+                    <h4>NERDX Training Program</h4>
+                    <p>Completed the NERDX Training Program by iamneo covering DSA, OOP and SQL fundamentals</p>
                 </div>
                 <div class="achievement-item">
                     <h4>CDC Fun Fest 2022 Winner</h4>
@@ -715,12 +881,37 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2025 Arnaw Baitha. All rights reserved.</p>
+            <p>&copy; 2026 Arnaw Baitha. All rights reserved.</p>
             <p>Built with passion for coding and problem-solving</p>
         </div>
     </footer>
 
     <script>
+        // Dark Mode Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const body = document.body;
+        const icon = themeToggleBtn.querySelector('i');
+
+        // Check for saved user preference, if any, on load
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-mode');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
         // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -774,6 +965,5 @@
             });
         });
     </script>
-</footer>
 </body>
 </html>
